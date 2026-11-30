@@ -1,230 +1,277 @@
-import json
-import math
-import os
-import re
-import urllib.request
-from datetime import datetime, timedelta, timezone
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Edge Engine | Buzz + Travel Valuation</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #232f42;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .container { max-width: 1150px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+      align-items: center;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    button.tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    button.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    select, input[type="search"] {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { background: #182130; color: var(--muted); font-weight: 600; }
+    tr:hover { background: #192233; }
+    tr.prime { background: rgba(16, 185, 129, 0.08); }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .score-high { background: rgba(16, 185, 129, 0.2); color: var(--green); }
+    .score-mid { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
+    .score-low { background: rgba(139, 148, 158, 0.15); color: var(--muted); }
+    .prime-tag {
+      background: var(--green);
+      color: #04130d;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    a.match-link { color: var(--text); text-decoration: none; font-weight: 600; }
+    a.match-link:hover { color: var(--accent); text-decoration: underline; }
+    .empty { padding: 32px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>⚡ Sports Edge Engine</h1>
+        <div class="meta" id="last-updated">Loading combined feed...</div>
+      </div>
+      <div class="meta" id="matchup-count"></div>
+    </header>
 
-ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "")
-OUTPUT_PATH = "data/combined_edge.json"
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab active" data-view="combined" onclick="setView('combined', this)">Combined Edge</button>
+        <button class="tab" data-view="buzz" onclick="setView('buzz', this)">Buzz & Odds</button>
+        <button class="tab" data-view="travel" onclick="setView('travel', this)">Travel Rest</button>
+      </div>
 
-SPORTS_CONFIG = {
-    "americanfootball_nfl": "football/nfl",
-    "americanfootball_ncaaf": "football/college-football",
-    "basketball_nba": "basketball/nba",
-    "icehockey_nhl": "hockey/nhl",
-}
+      <select id="sport-filter" onchange="render()">
+        <option value="ALL">All Sports</option>
+        <option value="americanfootball_nfl">NFL</option>
+        <option value="americanfootball_ncaaf">NCAAF</option>
+        <option value="basketball_nba">NBA</option>
+        <option value="icehockey_nhl">NHL</option>
+      </select>
 
-POPULARITY_INDEX = {
-    "alabama crimson tide": 96,
-    "texas a&m aggies": 84,
-    "miami hurricanes": 82,
-    "pittsburgh panthers": 58,
-    "kansas city chiefs": 98,
-    "dallas cowboys": 97,
-    "los angeles lakers": 95,
-    "boston celtics": 92,
-    "chicago bears": 85,
-    "green bay packers": 90,
-}
+      <input type="search" id="search-box" placeholder="Search team..." oninput="render()" />
+    </div>
 
-TEAM_COORDS = {
-    "alabama crimson tide": (33.2084, -87.5504),
-    "texas a&m aggies": (30.6102, -96.3398),
-    "miami hurricanes": (25.9580, -80.2389),
-    "pittsburgh panthers": (40.4468, -80.0158),
-    "kansas city chiefs": (39.0489, -94.4839),
-    "dallas cowboys": (32.7473, -97.0945),
-    "chicago bears": (41.8623, -87.6167),
-    "green bay packers": (44.5013, -88.0622),
-}
+    <div class="table-wrap">
+      <table>
+        <thead id="table-head"></thead>
+        <tbody id="table-body">
+          <tr><td class="empty">Fetching data/combined_edge.json...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-TEAM_ALIASES = {
-    "miami fl": "miami hurricanes",
-    "miami (fl)": "miami hurricanes",
-    "pitt": "pittsburgh panthers",
-    "pittsburgh": "pittsburgh panthers",
-    "texas a&m": "texas a&m aggies",
-    "alabama": "alabama crimson tide",
-}
+  <script>
+    let allGames = [];
+    let currentView = 'combined';
 
-def normalize_team(name: str) -> str:
-    cleaned = re.sub(r"[^a-z0-9\s&]", "", name.lower()).strip()
-    return TEAM_ALIASES.get(cleaned, cleaned)
+    const SPORT_LABELS = {
+      americanfootball_nfl: '🏈 NFL',
+      americanfootball_ncaaf: '🏈 NCAAF',
+      basketball_nba: '🏀 NBA',
+      icehockey_nhl: '🏒 NHL'
+    };
 
-def fetch_json(url: str) -> dict | list:
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-def haversine_miles(coord1: tuple, coord2: tuple) -> float:
-    r = 3958.8
-    lat1, lon1 = map(math.radians, coord1)
-    lat2, lon2 = map(math.radians, coord2)
-    dlat, dlon = lat2 - lat1, lon2 - lon1
-    a = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(a))
-
-def american_to_implied_prob(odds: int) -> float:
-    if odds < 0:
-        return abs(odds) / (abs(odds) + 100.0)
-    return 100.0 / (odds + 100.0)
-
-def american_to_roi_100(odds: int) -> float:
-    if odds > 0:
-        return round(float(odds), 2)
-    return round((100.0 / abs(odds)) * 100.0, 2)
-
-def clamp(val: float, low: float = 0.0, high: float = 100.0) -> float:
-    return max(low, min(high, val))
-
-def build_travel_stats(espn_path: str, lookback_days: int = 14) -> dict:
-    team_logs = {}
-    today = datetime.now(timezone.utc)
-
-    for offset in range(lookback_days, 0, -1):
-        date_str = (today - timedelta(days=offset)).strftime("%Y%m%d")
-        url = f"https://site.api.espn.com/apis/site/v2/sports/{espn_path}/scoreboard?dates={date_str}"
-        try:
-            data = fetch_json(url)
-        except Exception:
-            continue
-
-        for event in data.get("events", []):
-            comp = event.get("competitions", [{}])[0]
-            competitors = comp.get("competitors", [])
-            if len(competitors) < 2:
-                continue
-
-            home = next((c for c in competitors if c.get("homeAway") == "home"), None)
-            away = next((c for c in competitors if c.get("homeAway") == "away"), None)
-            if not home or not away:
-                continue
-
-            h_key = normalize_team(home["team"]["displayName"])
-            a_key = normalize_team(away["team"]["displayName"])
-            venue_coord = TEAM_COORDS.get(h_key)
-
-            for team_key, is_home in [(h_key, True), (a_key, False)]:
-                entry = team_logs.setdefault(team_key, {
-                    "days_home": 0,
-                    "travel_legs": 0,
-                    "miles": 0.0,
-                    "last_coord": TEAM_COORDS.get(team_key),
-                })
-                if is_home:
-                    entry["days_home"] += 3
-                else:
-                    entry["days_home"] = 0
-                    entry["travel_legs"] += 1
-                    if entry["last_coord"] and venue_coord:
-                        entry["miles"] += haversine_miles(entry["last_coord"], venue_coord)
-                if venue_coord:
-                    entry["last_coord"] = venue_coord
-
-    for stats in team_logs.values():
-        stats["miles"] = round(stats["miles"])
-        stats.pop("last_coord", None)
-
-    return team_logs
-
-def calculate_buzz_edge(home_key: str, away_key: str, home_ml: int, away_ml: int) -> tuple[float, float]:
-    home_buzz = POPULARITY_INDEX.get(home_key, 50)
-    away_buzz = POPULARITY_INDEX.get(away_key, 50)
-    buzz_diff = home_buzz - away_buzz
-
-    home_prob = american_to_implied_prob(home_ml) * 100.0
-    away_prob = american_to_implied_prob(away_ml) * 100.0
-    prob_diff = home_prob - away_prob
-
-    raw_edge = 50.0 + (prob_diff - buzz_diff) * 0.75
-    return round(clamp(raw_edge), 1), round(buzz_diff, 1)
-
-def calculate_rest_diff(home_travel: dict, away_travel: dict) -> float:
-    days_diff = home_travel.get("days_home", 0) - away_travel.get("days_home", 0)
-    legs_diff = home_travel.get("travel_legs", 0) - away_travel.get("travel_legs", 0)
-    miles_diff = home_travel.get("miles", 0) - away_travel.get("miles", 0)
-    raw = 50.0 + (days_diff * 8.0) - (legs_diff * 10.0) - (miles_diff / 250.0)
-    return round(clamp(raw), 1)
-
-def main():
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    combined_results = []
-
-    for odds_sport, espn_path in SPORTS_CONFIG.items():
-        travel_index = build_travel_stats(espn_path, lookback_days=14)
-
-        if not ODDS_API_KEY:
-            continue
-
-        odds_url = (
-            f"https://api.the-odds-api.com/v4/sports/{odds_sport}/odds/"
-            f"?apiKey={ODDS_API_KEY}&regions=us&markets=h2h,spreads&oddsFormat=american"
-        )
-        try:
-            games = fetch_json(odds_url)
-        except Exception:
-            continue
-
-        for game in games:
-            home_raw = game.get("home_team", "")
-            away_raw = game.get("away_team", "")
-            home_key = normalize_team(home_raw)
-            away_key = normalize_team(away_raw)
-
-            bookmakers = game.get("bookmakers", [])
-            if not bookmakers:
-                continue
-
-            markets = {m["key"]: m["outcomes"] for m in bookmakers[0].get("markets", [])}
-            h2h = {o["name"]: o["price"] for o in markets.get("h2h", [])}
-            spreads = {o["name"]: o.get("point", 0) for o in markets.get("spreads", [])}
-
-            home_ml = h2h.get(home_raw, -110)
-            away_ml = h2h.get(away_raw, -110)
-            home_spread = spreads.get(home_raw, "N/A")
-
-            buzz_score, buzz_gap = calculate_buzz_edge(home_key, away_key, home_ml, away_ml)
-            home_travel = travel_index.get(home_key, {"days_home": 0, "travel_legs": 0, "miles": 0})
-            away_travel = travel_index.get(away_key, {"days_home": 0, "travel_legs": 0, "miles": 0})
-
-            rest_score = calculate_rest_diff(home_travel, away_travel)
-            composite_edge = round((0.60 * buzz_score) + (0.40 * rest_score), 1)
-
-            is_prime_alert = (
-                composite_edge >= 75.0
-                and home_travel["days_home"] >= 5
-                and away_travel["miles"] >= 1200
-            )
-
-            combined_results.append({
-                "matchup": f"{away_raw} @ {home_raw}",
-                "sport": odds_sport,
-                "commence_time": game.get("commence_time"),
-                "home_spread": home_spread,
-                "home_ml": home_ml,
-                "away_ml": away_ml,
-                "home_roi_100": american_to_roi_100(home_ml),
-                "away_roi_100": american_to_roi_100(away_ml),
-                "buzz_gap": buzz_gap,
-                "buzz_score": buzz_score,
-                "rest_score": rest_score,
-                "composite_edge": composite_edge,
-                "prime_alert": is_prime_alert,
-                "home_travel": home_travel,
-                "away_travel": away_travel,
-            })
-
-    combined_results.sort(key=lambda x: x["composite_edge"], reverse=True)
-
-    output = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "total_matchups": len(combined_results),
-        "games": combined_results,
+    function formatTime(iso) {
+      if (!iso) return 'TBD';
+      const d = new Date(iso);
+      return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' +
+             d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2)
+    function scoreBadge(val) {
+      const cls = val >= 75 ? 'score-high' : val >= 55 ? 'score-mid' : 'score-low';
+      return `<span class="badge ${cls}">${val.toFixed(1)}</span>`;
+    }
 
-if __name__ == "__main__":
-    main()
+    function setView(view, btn) {
+      currentView = view;
+      document.querySelectorAll('button.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const sport = document.getElementById('sport-filter').value;
+      const query = document.getElementById('search-box').value.toLowerCase().trim();
+      const head = document.getElementById('table-head');
+      const body = document.getElementById('table-body');
+
+      const filtered = allGames.filter(g => {
+        const matchSport = sport === 'ALL' || g.sport === sport;
+        const matchQuery = !query || g.matchup.toLowerCase().includes(query);
+        return matchSport && matchQuery;
+      });
+
+      document.getElementById('matchup-count').textContent = `${filtered.length} matchups shown`;
+
+      if (currentView === 'combined') {
+        head.innerHTML = `
+          <tr>
+            <th>Sport</th>
+            <th>Matchup</th>
+            <th>Kickoff / Tip</th>
+            <th>Composite Edge</th>
+            <th>Buzz Score</th>
+            <th>Rest Score</th>
+            <th>Home Spread / ML</th>
+          </tr>`;
+        body.innerHTML = filtered.map(g => {
+          const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(g.matchup + ' odds')}`;
+          const prime = g.prime_alert ? `<span class="prime-tag">PRIME EDGE</span>` : '';
+          return `
+            <tr class="${g.prime_alert ? 'prime' : ''}">
+              <td>${SPORT_LABELS[g.sport] || g.sport}</td>
+              <td><a class="match-link" href="${searchUrl}" target="_blank" rel="noopener">${g.matchup}</a>${prime}</td>
+              <td>${formatTime(g.commence_time)}</td>
+              <td>${scoreBadge(g.composite_edge)}</td>
+              <td>${g.buzz_score.toFixed(1)}</td>
+              <td>${g.rest_score.toFixed(1)}</td>
+              <td>${g.home_spread} (${g.home_ml > 0 ? '+' + g.home_ml : g.home_ml})</td>
+            </tr>`;
+        }).join('') || `<tr><td colspan="7" class="empty">No matching games found.</td></tr>`;
+      } else if (currentView === 'buzz') {
+        head.innerHTML = `
+          <tr>
+            <th>Sport</th>
+            <th>Matchup</th>
+            <th>Buzz Gap</th>
+            <th>Buzz Score</th>
+            <th>Away ML ($100 ROI)</th>
+            <th>Home ML ($100 ROI)</th>
+            <th>Home Spread</th>
+          </tr>`;
+        body.innerHTML = filtered.map(g => `
+          <tr>
+            <td>${SPORT_LABELS[g.sport] || g.sport}</td>
+            <td><strong>${g.matchup}</strong></td>
+            <td>${g.buzz_gap > 0 ? '+' + g.buzz_gap : g.buzz_gap}</td>
+            <td>${scoreBadge(g.buzz_score)}</td>
+            <td>${g.away_ml > 0 ? '+' + g.away_ml : g.away_ml} ($${g.away_roi_100})</td>
+            <td>${g.home_ml > 0 ? '+' + g.home_ml : g.home_ml} ($${g.home_roi_100})</td>
+            <td>${g.home_spread}</td>
+          </tr>`).join('') || `<tr><td colspan="7" class="empty">No matching games found.</td></tr>`;
+      } else {
+        head.innerHTML = `
+          <tr>
+            <th>Sport</th>
+            <th>Matchup</th>
+            <th>Rest Score</th>
+            <th>Home Days Home</th>
+            <th>Home Travel (14d)</th>
+            <th>Away Days Home</th>
+            <th>Away Travel (14d)</th>
+          </tr>`;
+        body.innerHTML = filtered.map(g => `
+          <tr>
+            <td>${SPORT_LABELS[g.sport] || g.sport}</td>
+            <td><strong>${g.matchup}</strong></td>
+            <td>${scoreBadge(g.rest_score)}</td>
+            <td>${g.home_travel.days_home}d</td>
+            <td>${g.home_travel.travel_legs} legs / ${g.home_travel.miles} mi</td>
+            <td>${g.away_travel.days_home}d</td>
+            <td>${g.away_travel.travel_legs} legs / ${g.away_travel.miles} mi</td>
+          </tr>`).join('') || `<tr><td colspan="7" class="empty">No matching games found.</td></tr>`;
+      }
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('data/combined_edge.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        allGames = data.games || [];
+        document.getElementById('last-updated').textContent =
+          `Last updated: ${new Date(data.updated_at).toLocaleString()}`;
+        render();
+      } catch (err) {
+        document.getElementById('last-updated').textContent = 'Waiting for first workflow run...';
+        document.getElementById('table-body').innerHTML =
+          `<tr><td class="empty">Could not load data/combined_edge.json yet (${err.message}). Run the GitHub Action once first.</td></tr>`;
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
