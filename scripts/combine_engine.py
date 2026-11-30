@@ -302,7 +302,6 @@ def update_history(current_games: list, all_completed: dict):
 
     by_id = {rec["id"]: rec for rec in existing}
 
-    # Log current upcoming matchups into history
     for g in current_games:
         game_id = f"{g['sport']}_{g['matchup']}_{str(g.get('commence_time', ''))[:10]}"
         if game_id not in by_id:
@@ -323,7 +322,6 @@ def update_history(current_games: list, all_completed: dict):
                 "result": "PENDING",
             }
 
-    # Grade any pending games that now have final ESPN scores
     for rec in by_id.values():
         if rec["result"] == "PENDING":
             lookup = f"{rec['away_key']}@{rec['home_key']}"
@@ -352,20 +350,22 @@ def main():
     combined_results = []
     all_completed_scores = {}
 
+    if not ODDS_API_KEY:
+        raise RuntimeError("ODDS_API_KEY secret is missing or empty!")
+
     for odds_sport, espn_path in SPORTS_CONFIG.items():
         travel_index, completed_scores = build_travel_and_results(espn_path, lookback_days=14)
         all_completed_scores.update(completed_scores)
 
-        if not ODDS_API_KEY:
-            continue
-
         odds_url = (
             f"https://api.the-odds-api.com/v4/sports/{odds_sport}/odds/"
-            f"?apiKey={ODDS_API_KEY}®ions=us&markets=h2h,spreads&oddsFormat=american"
+            f"?apiKey={ODDS_API_KEY.strip()}&regions=us&markets=h2h,spreads&oddsFormat=american"
         )
         try:
             games = fetch_json(odds_url)
-        except Exception:
+            print(f"[{odds_sport}] Fetched {len(games)} games")
+        except Exception as e:
+            print(f"[{odds_sport}] API Error: {e}")
             continue
 
         for game in games:
@@ -421,6 +421,10 @@ def main():
 
     combined_results.sort(key=lambda x: x["composite_edge"], reverse=True)
     update_history(combined_results, all_completed_scores)
+
+    if not combined_results:
+        print("WARNING: 0 games returned — keeping existing combined_edge.json intact.")
+        return
 
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump({
