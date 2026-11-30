@@ -1,5 +1,1383 @@
 {
-  "updated_at": "2026-11-30T20:34:27.933142+00:00",
-  "total_matchups": 0,
-  "games": []
+  "updated_at": "2026-11-30T23:57:13.711727+00:00",
+  "total_matchups": 51,
+  "games": [
+    {
+      "matchup": "Miami Dolphins @ Denver Broncos",
+      "home_key": "denver broncos",
+      "away_key": "miami dolphins",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_spread": -14.5,
+      "home_ml": -1380,
+      "away_ml": 820,
+      "home_roi_100": 7.25,
+      "away_roi_100": 820.0,
+      "buzz_gap": -1,
+      "buzz_score": 100.0,
+      "rest_score": 50.0,
+      "composite_edge": 80.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "UCLA Bruins @ Indiana Hoosiers",
+      "home_key": "indiana hoosiers",
+      "away_key": "ucla bruins",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-06T01:00:00Z",
+      "home_spread": -14.0,
+      "home_ml": -625,
+      "away_ml": 455,
+      "home_roi_100": 16.0,
+      "away_roi_100": 455.0,
+      "buzz_gap": -8,
+      "buzz_score": 100.0,
+      "rest_score": 50.0,
+      "composite_edge": 80.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Dallas Cowboys @ Seattle Seahawks",
+      "home_key": "seattle seahawks",
+      "away_key": "dallas cowboys",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-08T01:15:00Z",
+      "home_spread": -6.5,
+      "home_ml": -300,
+      "away_ml": 244,
+      "home_roi_100": 33.33,
+      "away_roi_100": 244.0,
+      "buzz_gap": -17,
+      "buzz_score": 97.2,
+      "rest_score": 50.0,
+      "composite_edge": 78.3,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Jacksonville State Gamecocks @ Liberty Flames",
+      "home_key": "liberty flames",
+      "away_key": "jacksonville state gamecocks",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-04T23:00:00Z",
+      "home_spread": -12.5,
+      "home_ml": -500,
+      "away_ml": 385,
+      "home_roi_100": 20.0,
+      "away_roi_100": 385.0,
+      "buzz_gap": 0,
+      "buzz_score": 97.0,
+      "rest_score": 50.0,
+      "composite_edge": 78.2,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "San Diego State Aztecs @ Boise State Broncos",
+      "home_key": "boise state broncos",
+      "away_key": "san diego state aztecs",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-05T01:00:00Z",
+      "home_spread": -16.5,
+      "home_ml": -780,
+      "away_ml": 550,
+      "home_roi_100": 12.82,
+      "away_roi_100": 550.0,
+      "buzz_gap": 11,
+      "buzz_score": 96.7,
+      "rest_score": 50.0,
+      "composite_edge": 78.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Chicago Blackhawks @ Winnipeg Jets",
+      "home_key": "winnipeg jets",
+      "away_key": "chicago blackhawks",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-01T00:40:00Z",
+      "home_spread": -1.5,
+      "home_ml": -285,
+      "away_ml": 230,
+      "home_roi_100": 35.09,
+      "away_roi_100": 230.0,
+      "buzz_gap": -17,
+      "buzz_score": 95.5,
+      "rest_score": 50.0,
+      "composite_edge": 77.3,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Texas Longhorns @ Georgia Bulldogs",
+      "home_key": "georgia bulldogs",
+      "away_key": "texas longhorns",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-05T21:00:00Z",
+      "home_spread": -9.5,
+      "home_ml": -375,
+      "away_ml": 295,
+      "home_roi_100": 26.67,
+      "away_roi_100": 295.0,
+      "buzz_gap": 0,
+      "buzz_score": 90.2,
+      "rest_score": 50.0,
+      "composite_edge": 74.1,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Los Angeles Lakers @ Houston Rockets",
+      "home_key": "houston rockets",
+      "away_key": "los angeles lakers",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-01T00:40:00Z",
+      "home_spread": -5.5,
+      "home_ml": -205,
+      "away_ml": 171,
+      "home_roi_100": 48.78,
+      "away_roi_100": 171.0,
+      "buzz_gap": -20,
+      "buzz_score": 87.7,
+      "rest_score": 50.0,
+      "composite_edge": 72.6,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Los Angeles Chargers @ Tampa Bay Buccaneers",
+      "home_key": "tampa bay buccaneers",
+      "away_key": "los angeles chargers",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_spread": -6.5,
+      "home_ml": -343,
+      "away_ml": 276,
+      "home_roi_100": 29.15,
+      "away_roi_100": 276.0,
+      "buzz_gap": 2,
+      "buzz_score": 86.6,
+      "rest_score": 50.0,
+      "composite_edge": 72.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Vancouver Canucks @ Washington Capitals",
+      "home_key": "washington capitals",
+      "away_key": "vancouver canucks",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T00:10:00Z",
+      "home_spread": -1.5,
+      "home_ml": -325,
+      "away_ml": 260,
+      "home_roi_100": 30.77,
+      "away_roi_100": 260.0,
+      "buzz_gap": 2,
+      "buzz_score": 85.0,
+      "rest_score": 50.0,
+      "composite_edge": 71.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "North Texas Mean Green @ UTSA Roadrunners",
+      "home_key": "utsa roadrunners",
+      "away_key": "north texas mean green",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-06T01:00:00Z",
+      "home_spread": -7.5,
+      "home_ml": -300,
+      "away_ml": 245,
+      "home_roi_100": 33.33,
+      "away_roi_100": 245.0,
+      "buzz_gap": 0,
+      "buzz_score": 84.5,
+      "rest_score": 50.0,
+      "composite_edge": 70.7,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Denver Nuggets @ Detroit Pistons",
+      "home_key": "detroit pistons",
+      "away_key": "denver nuggets",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-01T00:10:00Z",
+      "home_spread": -4.5,
+      "home_ml": -198,
+      "away_ml": 166,
+      "home_roi_100": 50.51,
+      "away_roi_100": 166.0,
+      "buzz_gap": -17,
+      "buzz_score": 84.4,
+      "rest_score": 50.0,
+      "composite_edge": 70.6,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "North Dakota State Bison @ New Mexico Lobos",
+      "home_key": "new mexico lobos",
+      "away_key": "north dakota state bison",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-05T02:00:00Z",
+      "home_spread": -6.5,
+      "home_ml": -265,
+      "away_ml": 215,
+      "home_roi_100": 37.74,
+      "away_roi_100": 215.0,
+      "buzz_gap": 0,
+      "buzz_score": 80.6,
+      "rest_score": 50.0,
+      "composite_edge": 68.4,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Carolina Panthers @ Minnesota Vikings",
+      "home_key": "minnesota vikings",
+      "away_key": "carolina panthers",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T21:25:00Z",
+      "home_spread": -6.5,
+      "home_ml": -307,
+      "away_ml": 249,
+      "home_roi_100": 32.57,
+      "away_roi_100": 249.0,
+      "buzz_gap": 10,
+      "buzz_score": 77.6,
+      "rest_score": 50.0,
+      "composite_edge": 66.6,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Memphis Grizzlies @ Portland Trail Blazers",
+      "home_key": "portland trail blazers",
+      "away_key": "memphis grizzlies",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-06T03:10:00Z",
+      "home_spread": -5.5,
+      "home_ml": -217,
+      "away_ml": 180,
+      "home_roi_100": 46.08,
+      "away_roi_100": 180.0,
+      "buzz_gap": -3,
+      "buzz_score": 76.8,
+      "rest_score": 50.0,
+      "composite_edge": 66.1,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "San Jose Sharks @ New Jersey Devils",
+      "home_key": "new jersey devils",
+      "away_key": "san jose sharks",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T00:40:00Z",
+      "home_spread": -1.5,
+      "home_ml": -265,
+      "away_ml": 215,
+      "home_roi_100": 37.74,
+      "away_roi_100": 215.0,
+      "buzz_gap": 9,
+      "buzz_score": 73.9,
+      "rest_score": 50.0,
+      "composite_edge": 64.3,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Carolina Panthers @ Tampa Bay Buccaneers",
+      "home_key": "tampa bay buccaneers",
+      "away_key": "carolina panthers",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-01T01:15:00Z",
+      "home_spread": -3.5,
+      "home_ml": -184,
+      "away_ml": 155,
+      "home_roi_100": 54.35,
+      "away_roi_100": 155.0,
+      "buzz_gap": 6,
+      "buzz_score": 64.7,
+      "rest_score": 50.0,
+      "composite_edge": 58.8,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Louisiana Tech Bulldogs @ Georgia Southern Eagles",
+      "home_key": "georgia southern eagles",
+      "away_key": "louisiana tech bulldogs",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-05T00:00:00Z",
+      "home_spread": -2.5,
+      "home_ml": -152,
+      "away_ml": 128,
+      "home_roi_100": 65.79,
+      "away_roi_100": 128.0,
+      "buzz_gap": 0,
+      "buzz_score": 62.3,
+      "rest_score": 50.0,
+      "composite_edge": 57.4,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Washington Wizards @ Charlotte Hornets",
+      "home_key": "charlotte hornets",
+      "away_key": "washington wizards",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-01T00:10:00Z",
+      "home_spread": -3.5,
+      "home_ml": -155,
+      "away_ml": 131,
+      "home_roi_100": 64.52,
+      "away_roi_100": 131.0,
+      "buzz_gap": 2,
+      "buzz_score": 61.6,
+      "rest_score": 50.0,
+      "composite_edge": 57.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Kansas City Chiefs @ Los Angeles Rams",
+      "home_key": "los angeles rams",
+      "away_key": "kansas city chiefs",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-04T01:15:00Z",
+      "home_spread": 2.5,
+      "home_ml": 108,
+      "away_ml": -127,
+      "home_roi_100": 108.0,
+      "away_roi_100": 78.74,
+      "buzz_gap": -19,
+      "buzz_score": 58.3,
+      "rest_score": 50.0,
+      "composite_edge": 55.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Philadelphia 76ers @ Atlanta Hawks",
+      "home_key": "atlanta hawks",
+      "away_key": "philadelphia 76ers",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-05T00:10:00Z",
+      "home_spread": 2.5,
+      "home_ml": -105,
+      "away_ml": -113,
+      "home_roi_100": 95.24,
+      "away_roi_100": 88.5,
+      "buzz_gap": -11,
+      "buzz_score": 56.9,
+      "rest_score": 50.0,
+      "composite_edge": 54.1,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Calgary Flames @ Detroit Red Wings",
+      "home_key": "detroit red wings",
+      "away_key": "calgary flames",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T00:10:00Z",
+      "home_spread": -1.5,
+      "home_ml": -162,
+      "away_ml": 136,
+      "home_roi_100": 61.73,
+      "away_roi_100": 136.0,
+      "buzz_gap": 12,
+      "buzz_score": 55.6,
+      "rest_score": 50.0,
+      "composite_edge": 53.4,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Jacksonville Jaguars @ Chicago Bears",
+      "home_key": "chicago bears",
+      "away_key": "jacksonville jaguars",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_spread": -3.5,
+      "home_ml": -183,
+      "away_ml": 154,
+      "home_roi_100": 54.64,
+      "away_roi_100": 154.0,
+      "buzz_gap": 19,
+      "buzz_score": 54.7,
+      "rest_score": 50.0,
+      "composite_edge": 52.8,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Boston Celtics @ Detroit Pistons",
+      "home_key": "detroit pistons",
+      "away_key": "boston celtics",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-06T00:40:00Z",
+      "home_spread": 3.5,
+      "home_ml": 146,
+      "away_ml": -174,
+      "home_roi_100": 146.0,
+      "away_roi_100": 57.47,
+      "buzz_gap": -28,
+      "buzz_score": 53.9,
+      "rest_score": 50.0,
+      "composite_edge": 52.3,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Texas Tech Red Raiders @ Utah Utes",
+      "home_key": "utah utes",
+      "away_key": "texas tech red raiders",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-05T01:00:00Z",
+      "home_spread": -2.5,
+      "home_ml": -142,
+      "away_ml": 120,
+      "home_roi_100": 70.42,
+      "away_roi_100": 120.0,
+      "buzz_gap": 9,
+      "buzz_score": 53.2,
+      "rest_score": 50.0,
+      "composite_edge": 51.9,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Navy Midshipmen @ Army Black Knights",
+      "home_key": "army black knights",
+      "away_key": "navy midshipmen",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-12T20:00:00Z",
+      "home_spread": -1.5,
+      "home_ml": -115,
+      "away_ml": -105,
+      "home_roi_100": 86.96,
+      "away_roi_100": 95.24,
+      "buzz_gap": 0,
+      "buzz_score": 51.7,
+      "rest_score": 50.0,
+      "composite_edge": 51.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Vegas Golden Knights @ Los Angeles Kings",
+      "home_key": "los angeles kings",
+      "away_key": "vegas golden knights",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T03:10:00Z",
+      "home_spread": 1.5,
+      "home_ml": 105,
+      "away_ml": -125,
+      "home_roi_100": 105.0,
+      "away_roi_100": 80.0,
+      "buzz_gap": -9,
+      "buzz_score": 51.7,
+      "rest_score": 50.0,
+      "composite_edge": 51.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Buffalo Sabres @ Edmonton Oilers",
+      "home_key": "edmonton oilers",
+      "away_key": "buffalo sabres",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T01:10:00Z",
+      "home_spread": -1.5,
+      "home_ml": -148,
+      "away_ml": 124,
+      "home_roi_100": 67.57,
+      "away_roi_100": 124.0,
+      "buzz_gap": 18,
+      "buzz_score": 47.8,
+      "rest_score": 50.0,
+      "composite_edge": 48.7,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Philadelphia Flyers @ Toronto Maple Leafs",
+      "home_key": "toronto maple leafs",
+      "away_key": "philadelphia flyers",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-01T00:39:00Z",
+      "home_spread": -1.5,
+      "home_ml": -134,
+      "away_ml": 112,
+      "home_roi_100": 74.63,
+      "away_roi_100": 112.0,
+      "buzz_gap": 15,
+      "buzz_score": 46.3,
+      "rest_score": 50.0,
+      "composite_edge": 47.8,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Boston Celtics @ Dallas Mavericks",
+      "home_key": "dallas mavericks",
+      "away_key": "boston celtics",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-01T01:10:00Z",
+      "home_spread": 2.5,
+      "home_ml": 126,
+      "away_ml": -148,
+      "home_roi_100": 126.0,
+      "away_roi_100": 67.57,
+      "buzz_gap": -9,
+      "buzz_score": 45.2,
+      "rest_score": 50.0,
+      "composite_edge": 47.1,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Minnesota Wild @ Anaheim Ducks",
+      "home_key": "anaheim ducks",
+      "away_key": "minnesota wild",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T03:10:00Z",
+      "home_spread": 1.5,
+      "home_ml": 130,
+      "away_ml": -155,
+      "home_roi_100": 130.0,
+      "away_roi_100": 64.52,
+      "buzz_gap": -9,
+      "buzz_score": 43.8,
+      "rest_score": 50.0,
+      "composite_edge": 46.3,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "New Orleans Pelicans @ Sacramento Kings",
+      "home_key": "sacramento kings",
+      "away_key": "new orleans pelicans",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-01T03:10:00Z",
+      "home_spread": 1.5,
+      "home_ml": 105,
+      "away_ml": -125,
+      "home_roi_100": 105.0,
+      "away_roi_100": 80.0,
+      "buzz_gap": 2,
+      "buzz_score": 43.4,
+      "rest_score": 50.0,
+      "composite_edge": 46.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Colorado Avalanche @ Boston Bruins",
+      "home_key": "boston bruins",
+      "away_key": "colorado avalanche",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T01:10:00Z",
+      "home_spread": 1.5,
+      "home_ml": -102,
+      "away_ml": -118,
+      "home_roi_100": 98.04,
+      "away_roi_100": 84.75,
+      "buzz_gap": 6,
+      "buzz_score": 42.8,
+      "rest_score": 50.0,
+      "composite_edge": 45.7,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Florida Panthers @ New York Islanders",
+      "home_key": "new york islanders",
+      "away_key": "florida panthers",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T00:10:00Z",
+      "home_spread": 1.5,
+      "home_ml": 114,
+      "away_ml": -135,
+      "home_roi_100": 114.0,
+      "away_roi_100": 74.07,
+      "buzz_gap": 2,
+      "buzz_score": 40.5,
+      "rest_score": 50.0,
+      "composite_edge": 44.3,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Philadelphia Eagles @ Arizona Cardinals",
+      "home_key": "arizona cardinals",
+      "away_key": "philadelphia eagles",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T21:05:00Z",
+      "home_spread": 4.5,
+      "home_ml": 185,
+      "away_ml": -222,
+      "home_roi_100": 185.0,
+      "away_roi_100": 45.05,
+      "buzz_gap": -21,
+      "buzz_score": 40.4,
+      "rest_score": 50.0,
+      "composite_edge": 44.2,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Wake Forest Demon Deacons @ Miami Hurricanes",
+      "home_key": "miami hurricanes",
+      "away_key": "wake forest demon deacons",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-05T17:00:00Z",
+      "home_spread": -3.5,
+      "home_ml": -160,
+      "away_ml": 134,
+      "home_roi_100": 62.5,
+      "away_roi_100": 134.0,
+      "buzz_gap": 32,
+      "buzz_score": 40.1,
+      "rest_score": 50.0,
+      "composite_edge": 44.1,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Columbus Blue Jackets @ Pittsburgh Penguins",
+      "home_key": "pittsburgh penguins",
+      "away_key": "columbus blue jackets",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-01T00:10:00Z",
+      "home_spread": -1.5,
+      "home_ml": -122,
+      "away_ml": 102,
+      "home_roi_100": 81.97,
+      "away_roi_100": 102.0,
+      "buzz_gap": 21,
+      "buzz_score": 38.3,
+      "rest_score": 50.0,
+      "composite_edge": 43.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Dallas Stars @ Seattle Kraken",
+      "home_key": "seattle kraken",
+      "away_key": "dallas stars",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-02T02:50:00Z",
+      "home_spread": 1.5,
+      "home_ml": 142,
+      "away_ml": -170,
+      "home_roi_100": 142.0,
+      "away_roi_100": 58.82,
+      "buzz_gap": -6,
+      "buzz_score": 38.3,
+      "rest_score": 50.0,
+      "composite_edge": 43.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Montr\u00e9al Canadiens @ Utah Mammoth",
+      "home_key": "utah hockey club",
+      "away_key": "montral canadiens",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-01T02:40:00Z",
+      "home_spread": 1.5,
+      "home_ml": 104,
+      "away_ml": -125,
+      "home_roi_100": 104.0,
+      "away_roi_100": 80.0,
+      "buzz_gap": 15,
+      "buzz_score": 33.8,
+      "rest_score": 50.0,
+      "composite_edge": 40.3,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Detroit Lions @ Atlanta Falcons",
+      "home_key": "atlanta falcons",
+      "away_key": "detroit lions",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_spread": 5.5,
+      "home_ml": 216,
+      "away_ml": -264,
+      "home_roi_100": 216.0,
+      "away_roi_100": 37.88,
+      "buzz_gap": -11,
+      "buzz_score": 27.6,
+      "rest_score": 50.0,
+      "composite_edge": 36.6,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Houston Texans @ Pittsburgh Steelers",
+      "home_key": "pittsburgh steelers",
+      "away_key": "houston texans",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-07T01:20:00Z",
+      "home_spread": 3.0,
+      "home_ml": 132,
+      "away_ml": -156,
+      "home_roi_100": 132.0,
+      "away_roi_100": 64.1,
+      "buzz_gap": 14,
+      "buzz_score": 26.1,
+      "rest_score": 50.0,
+      "composite_edge": 35.7,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Green Bay Packers @ New Orleans Saints",
+      "home_key": "new orleans saints",
+      "away_key": "green bay packers",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_spread": 7.0,
+      "home_ml": 267,
+      "away_ml": -331,
+      "home_roi_100": 267.0,
+      "away_roi_100": 30.21,
+      "buzz_gap": -14,
+      "buzz_score": 23.3,
+      "rest_score": 50.0,
+      "composite_edge": 34.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "San Francisco 49ers @ New York Giants",
+      "home_key": "new york giants",
+      "away_key": "san francisco 49ers",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_spread": 6.0,
+      "home_ml": 231,
+      "away_ml": -283,
+      "home_roi_100": 231.0,
+      "away_roi_100": 35.34,
+      "buzz_gap": -8,
+      "buzz_score": 23.2,
+      "rest_score": 50.0,
+      "composite_edge": 33.9,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Washington Commanders @ Tennessee Titans",
+      "home_key": "tennessee titans",
+      "away_key": "washington commanders",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_spread": 5.5,
+      "home_ml": 221,
+      "away_ml": -269,
+      "home_roi_100": 221.0,
+      "away_roi_100": 37.17,
+      "buzz_gap": -4,
+      "buzz_score": 21.7,
+      "rest_score": 50.0,
+      "composite_edge": 33.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Toledo Rockets @ Buffalo Bulls",
+      "home_key": "buffalo bulls",
+      "away_key": "toledo rockets",
+      "sport": "americanfootball_ncaaf",
+      "commence_time": "2026-12-05T17:00:00Z",
+      "home_spread": 7.5,
+      "home_ml": 225,
+      "away_ml": -275,
+      "home_roi_100": 225.0,
+      "away_roi_100": 36.36,
+      "buzz_gap": 0,
+      "buzz_score": 18.1,
+      "rest_score": 50.0,
+      "composite_edge": 30.9,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Oklahoma City Thunder @ Brooklyn Nets",
+      "home_key": "brooklyn nets",
+      "away_key": "oklahoma city thunder",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-01T00:40:00Z",
+      "home_spread": 9.5,
+      "home_ml": 270,
+      "away_ml": -336,
+      "home_roi_100": 270.0,
+      "away_roi_100": 29.76,
+      "buzz_gap": -3,
+      "buzz_score": 14.7,
+      "rest_score": 50.0,
+      "composite_edge": 28.8,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Carolina Hurricanes @ New York Rangers",
+      "home_key": "new york rangers",
+      "away_key": "carolina hurricanes",
+      "sport": "icehockey_nhl",
+      "commence_time": "2026-12-01T00:09:00Z",
+      "home_spread": 1.5,
+      "home_ml": 164,
+      "away_ml": -200,
+      "home_roi_100": 164.0,
+      "away_roi_100": 50.0,
+      "buzz_gap": 19,
+      "buzz_score": 14.2,
+      "rest_score": 50.0,
+      "composite_edge": 28.5,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Cincinnati Bengals @ Cleveland Browns",
+      "home_key": "cleveland browns",
+      "away_key": "cincinnati bengals",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T18:00:00Z",
+      "home_spread": 7.0,
+      "home_ml": 274,
+      "away_ml": -340,
+      "home_roi_100": 274.0,
+      "away_roi_100": 29.41,
+      "buzz_gap": -2,
+      "buzz_score": 13.6,
+      "rest_score": 50.0,
+      "composite_edge": 28.2,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "San Antonio Spurs @ Dallas Mavericks",
+      "home_key": "dallas mavericks",
+      "away_key": "san antonio spurs",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-05T02:40:00Z",
+      "home_spread": 8.5,
+      "home_ml": 251,
+      "away_ml": -310,
+      "home_roi_100": 251.0,
+      "away_roi_100": 32.26,
+      "buzz_gap": 8,
+      "buzz_score": 8.7,
+      "rest_score": 50.0,
+      "composite_edge": 25.2,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "San Antonio Spurs @ Milwaukee Bucks",
+      "home_key": "milwaukee bucks",
+      "away_key": "san antonio spurs",
+      "sport": "basketball_nba",
+      "commence_time": "2026-12-01T01:10:00Z",
+      "home_spread": 7.5,
+      "home_ml": 281,
+      "away_ml": -351,
+      "home_roi_100": 281.0,
+      "away_roi_100": 28.49,
+      "buzz_gap": 6,
+      "buzz_score": 6.8,
+      "rest_score": 50.0,
+      "composite_edge": 24.1,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    },
+    {
+      "matchup": "Buffalo Bills @ New England Patriots",
+      "home_key": "new england patriots",
+      "away_key": "buffalo bills",
+      "sport": "americanfootball_nfl",
+      "commence_time": "2026-12-06T21:25:00Z",
+      "home_spread": 9.5,
+      "home_ml": 392,
+      "away_ml": -514,
+      "home_roi_100": 392.0,
+      "away_roi_100": 19.46,
+      "buzz_gap": 1,
+      "buzz_score": 1.7,
+      "rest_score": 50.0,
+      "composite_edge": 21.0,
+      "prime_alert": false,
+      "home_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      },
+      "away_travel": {
+        "days_home": 0,
+        "travel_legs": 0,
+        "miles": 0
+      }
+    }
+  ]
 }
