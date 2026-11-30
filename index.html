@@ -110,26 +110,6 @@
     a.match-link { color: var(--text); text-decoration: none; font-weight: 600; }
     a.match-link:hover { color: var(--accent); text-decoration: underline; }
     .empty { padding: 32px; text-align: center; color: var(--muted); }
-    .legend {
-      margin-top: 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 18px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .legend h3 {
-      margin: 0 0 10px 0;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-    .legend-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 8px 18px;
-    }
-    .legend-item strong { color: var(--text); }
   </style>
 </head>
 <body>
@@ -145,9 +125,9 @@
     <div class="controls">
       <div class="tabs">
         <button class="tab active" onclick="setView('combined', this)">Combined Edge</button>
-        <button class="tab" onclick="setView('buzz', this)">Buzz & Odds</button>
+        <button class="tab" onclick="setView('buzz', this)">Buzz &amp; Odds</button>
         <button class="tab" onclick="setView('travel', this)">Travel Rest</button>
-        <button class="tab" onclick="setView('history', this)">History & Results</button>
+        <button class="tab" onclick="setView('history', this)">History &amp; Results</button>
       </div>
 
       <select id="sport-filter" onchange="render()">
@@ -169,8 +149,6 @@
         </tbody>
       </table>
     </div>
-
-    <div class="legend" id="column-legend"></div>
   </div>
 
   <script>
@@ -186,49 +164,6 @@
       basketball_nba: '🏀 NBA',
       icehockey_nhl: '🏒 NHL'
     };
-
-    const LEGENDS = {
-      combined: [
-        ['Sport & Matchup', 'League and Away @ Home pairing. Click any matchup to open live odds search; click any column header to sort (▲/▼).'],
-        ['Kickoff / Tip', 'Scheduled game start time converted to your local browser timezone.'],
-        ['Composite Edge (0–100)', 'Weighted blend: 60% Buzz Score + 40% Rest Score. Green ≥ 75, Amber 55–74, Gray < 55.'],
-        ['Buzz Score (0–100)', 'Measures market mispricing where sportsbook implied win odds outperform public brand hype.'],
-        ['Rest Score (0–100)', 'Measures the home team’s rest and low-travel advantage over the visiting team across the past 14 days.'],
-        ['Home ML', 'Home point spread followed by American moneyline odds (negative = favorite, positive = underdog).'],
-        ['PRIME EDGE Badge', 'Triggered when Composite Edge ≥ 75, Home Days ≥ 5, and Away 14-day travel ≥ 1,200 miles.']
-      ],
-      buzz: [
-        ['Buzz Gap', 'Home Popularity Index minus Away Popularity Index (positive = home team carries heavier public media hype).'],
-        ['Buzz Score (0–100)', 'Contrarian valuation score comparing sportsbook implied probability against public brand popularity.'],
-        ['Away $100 ROI', 'Away moneyline and net profit in dollars on a winning $100 bet.'],
-        ['Home $100 ROI', 'Home moneyline and net profit in dollars on a winning $100 bet.'],
-        ['Home Spread', 'Point spread from the home team’s perspective (e.g., -5.5 means home is favored by 5.5 points).']
-      ],
-      travel: [
-        ['Rest Score (0–100)', 'Net physical freshness rating factoring consecutive days at home, road trip legs, and flight mileage.'],
-        ['Home Days', 'Estimated consecutive days the home team has remained at home without a road trip over the last 14 days.'],
-        ['Home Miles (14d)', 'Number of road games (legs) and cumulative air miles traveled by the home team in the past 14 days.'],
-        ['Away Days', 'Estimated consecutive days the visiting team has spent at home prior to this trip (0d = currently on the road).'],
-        ['Away Miles (14d)', 'Road game legs and cumulative air miles flown by the visiting team over the past 14 days.']
-      ],
-      history: [
-        ['Date', 'Scheduled game date logged when the engine captured the pre-game odds and travel metrics.'],
-        ['Edge Score', 'Pre-game Composite Edge score (0–100) recorded prior to kickoff/tip-off.'],
-        ['Home ML', 'Closing/logged home moneyline at the time the matchup was tracked.'],
-        ['Final Score', 'Official completed score pulled automatically from ESPN (Away Score – Home Score).'],
-        ['Result', 'WIN if the model’s favored side won straight-up, LOSS if defeated, or PENDING until the game finishes.']
-      ]
-    };
-
-    function renderLegend() {
-      const items = LEGENDS[currentView] || [];
-      const container = document.getElementById('column-legend');
-      container.innerHTML = `
-        <h3>📖 Column & Metric Legend (Click any table header above to sort)</h3>
-        <div class="legend-grid">
-          ${items.map(([title, desc]) => `<div class="legend-item"><strong>${title}:</strong> ${desc}</div>`).join('')}
-        </div>`;
-    }
 
     function formatTime(iso) {
       if (!iso) return 'TBD';
@@ -299,7 +234,6 @@
     }
 
     function render() {
-      renderLegend();
       const sport = document.getElementById('sport-filter').value;
       const query = document.getElementById('search-box').value.toLowerCase().trim();
       const head = document.getElementById('table-head');
@@ -440,7 +374,6 @@
         document.getElementById('last-updated').textContent = 'Waiting for workflow run...';
         document.getElementById('table-body').innerHTML =
           `<tr><td class="empty">Could not load data yet (${err.message}). Run the GitHub Action once first.</td></tr>`;
-        renderLegend();
       }
     }
 
