@@ -424,8 +424,8 @@
     async function loadData() {
       try {
         const [edgeRes, histRes] = await Promise.all([
-          fetch('data/combined_edge.json?t=' + Date.now()),
-          fetch('data/history.json?t=' + Date.now()).catch(() => null)
+          fetch('data/combined_edge.json?t=' + Date.now(), { cache: 'no-store' }),
+          fetch('data/history.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
         ]);
         if (!edgeRes.ok) throw new Error('HTTP ' + edgeRes.status);
         const data = await edgeRes.json();
